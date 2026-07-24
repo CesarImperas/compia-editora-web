@@ -1,0 +1,219 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "Aprendizado de Máquina Prático: Conceitos e Aplicações",
+      "category": "Inteligência Artificial",
+      "description": "Um guia completo sobre algoritmos de Machine Learning, abordando desde regressão linear e árvores de decisão até redes neurais profundas com aplicações reais em Python.",
+      "synopsis": "Este livro foi estruturado para ser uma ponte entre a teoria matemática e a prática de mercado. Ao longo de 12 capítulos, o leitor aprenderá a preparar dados, treinar modelos preditivos, avaliar métricas de performance e implantar modelos em produção. Inclui estudos de caso sobre processamento de linguagem natural e visão computacional.",
+      "prices": {
+        "physical": 95,
+        "ebook": 49.9,
+        "kit": 119
+      },
+      "stock": {
+        "physical": 12,
+        "kit": 4
+      },
+      "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600",
+      "rating": 4.9
+    },
+    {
+      "id": "2",
+      "title": "Blockchain e Smart Contracts: A Revolução da Descentralização",
+      "category": "Blockchain",
+      "description": "Aprenda a arquitetura por trás do Bitcoin e Ethereum, e desenvolva seus primeiros contratos inteligentes em Solidity com segurança.",
+      "synopsis": "Entenda de uma vez por todas o funcionamento dos blocos, criptografia de chaves públicas, mecanismos de consenso (PoW, PoS) e a criação de aplicações descentralizadas (dApps). Este livro traz um passo a passo para configurar seu ambiente de desenvolvimento Solidity e criar contratos de tokens ERC-20 e NFTs.",
+      "prices": {
+        "physical": 85,
+        "ebook": 39.9,
+        "kit": 99
+      },
+      "stock": {
+        "physical": 8,
+        "kit": 2
+      },
+      "image": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=600",
+      "rating": 4.7
+    },
+    {
+      "id": "3",
+      "title": "Cibersegurança Ofensiva: Manual Prático de Pentest",
+      "category": "Cibersegurança",
+      "description": "Domine técnicas de testes de invasão, análise de vulnerabilidades, engenharia reversa e segurança de redes sob uma ótica ética.",
+      "synopsis": "Ideal para analistas de segurança e administradores de sistemas. O livro aborda o ciclo completo de um pentest (reconhecimento, escaneamento, ganho e manutenção de acesso) e traz laboratórios práticos baseados no Kali Linux para simulação de ataques em ambientes controlados, com foco na correção de brechas.",
+      "prices": {
+        "physical": 110,
+        "ebook": 55,
+        "kit": 139
+      },
+      "stock": {
+        "physical": 15,
+        "kit": 5
+      },
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600",
+      "rating": 4.8
+    },
+    {
+      "id": "4",
+      "title": "Introdução à Criptografia Moderna",
+      "category": "Criptografia",
+      "description": "Explore os princípios matemáticos e práticos dos sistemas criptográficos simétricos, assimétricos e as novas tendências pós-quânticas.",
+      "synopsis": "Com uma linguagem acessível e rigor acadêmico, esta obra cobre desde cifras históricas até os modernos padrões AES, RSA e curvas elípticas. Indicada para estudantes de computação e engenharia que desejam compreender a base matemática que protege a comunicação global na internet.",
+      "prices": {
+        "physical": 79,
+        "ebook": 34.9,
+        "kit": 95
+      },
+      "stock": {
+        "physical": 20,
+        "kit": 8
+      },
+      "image": "https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&q=80&w=600",
+      "rating": 4.5
+    },
+    {
+      "id": "5",
+      "title": "Redes Neurais e Deep Learning",
+      "category": "Inteligência Artificial",
+      "description": "Entenda os fundamentos das redes profundas, redes convolucionais (CNNs) e recorrentes (RNNs) com exemplos práticos usando PyTorch.",
+      "synopsis": "Este livro oferece uma imersão nos modelos que revolucionaram a IA na última década. Com explicações visuais de retropropagação e funções de ativação, o leitor construirá projetos práticos de classificação de imagens e análise de sentimentos.",
+      "prices": {
+        "physical": 99,
+        "ebook": 49.9,
+        "kit": 119
+      },
+      "stock": {
+        "physical": 6,
+        "kit": 3
+      },
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=600",
+      "rating": 4.9
+    },
+    {
+      "id": "6",
+      "title": "Segurança em Nuvem: Arquitetura e Defesa",
+      "category": "Cibersegurança",
+      "description": "Como planejar, configurar e monitorar ambientes corporativos seguros na nuvem (AWS, Azure e GCP).",
+      "synopsis": "Um guia completo para arquitetar infraestruturas resilientes na nuvem, protegendo contra vazamentos de dados, configurando políticas IAM seguras, logs de auditoria automatizados e conformidade com a LGPD e regulamentos internacionais.",
+      "prices": {
+        "physical": 105,
+        "ebook": 52,
+        "kit": 129
+      },
+      "stock": {
+        "physical": 10,
+        "kit": 3
+      },
+      "image": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&q=80&w=600",
+      "rating": 4.6
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_1",
+      "userId": "cust_1",
+      "userName": "Caio Cesar",
+      "items": [
+        {
+          "title": "Aprendizado de Máquina Prático: Conceitos e Aplicações",
+          "format": "ebook",
+          "price": 49.9,
+          "quantity": 1
+        },
+        {
+          "title": "Blockchain e Smart Contracts: A Revolução da Descentralização",
+          "format": "physical",
+          "price": 85,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 134.9,
+      "shippingCost": 12,
+      "shippingRegion": "São Paulo (Capital)",
+      "shippingType": "standard",
+      "total": 146.9,
+      "status": "processando",
+      "createdAt": "2026-07-20T10:30:00.000Z"
+    },
+    {
+      "id": "ord_2",
+      "userId": "cust_1",
+      "userName": "Caio Cesar",
+      "items": [
+        {
+          "title": "Cibersegurança Ofensiva: Manual Prático de Pentest",
+          "format": "kit",
+          "price": 139,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 139,
+      "shippingCost": 0,
+      "shippingRegion": "Campina Grande",
+      "shippingType": "retirada",
+      "total": 139,
+      "status": "entregue",
+      "createdAt": "2026-07-22T16:45:00.000Z"
+    },
+    {
+      "id": "influcf6xWE",
+      "userId": "cust_1",
+      "userName": "caio",
+      "items": [
+        {
+          "title": "Aprendizado de Máquina Prático: Conceitos e Aplicações",
+          "format": "ebook",
+          "quantity": 1,
+          "price": 49.9,
+          "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600"
+        }
+      ],
+      "subtotal": 49.9,
+      "shippingCost": 0,
+      "shippingRegion": "Campina Grande",
+      "shippingType": "standard",
+      "total": 49.9,
+      "status": "processando",
+      "createdAt": "2026-07-24T17:56:54.897Z"
+    },
+    {
+      "id": "1KSrSg_ye70",
+      "userId": "cust_1",
+      "userName": "caio",
+      "items": [
+        {
+          "title": "Redes Neurais e Deep Learning",
+          "format": "ebook",
+          "quantity": 1,
+          "price": 49.9,
+          "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=600"
+        },
+        {
+          "title": "Segurança em Nuvem: Arquitetura e Defesa",
+          "format": "physical",
+          "quantity": 1,
+          "price": 105,
+          "image": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&q=80&w=600"
+        }
+      ],
+      "subtotal": 154.9,
+      "shippingCost": 9.44,
+      "shippingRegion": "Campina Grande",
+      "shippingType": "pac",
+      "total": 164.34,
+      "status": "processando",
+      "createdAt": "2026-07-24T20:01:13.188Z"
+    }
+  ],
+  "logs": [
+    {
+      "id": "log_1",
+      "user": "adriana.admin@compia.com",
+      "role": "admin",
+      "action": "Inicializou o banco de dados com 6 livros técnicos.",
+      "timestamp": "2026-07-24T11:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
