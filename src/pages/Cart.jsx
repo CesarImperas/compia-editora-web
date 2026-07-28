@@ -15,7 +15,6 @@ const Cart = () => {
   const [cepError, setCepError] = useState('');
   const [cepLoading, setCepLoading] = useState(false);
   const [shippingMode, setShippingMode] = useState('retirada');
-  const [completedOrder, setCompletedOrder] = useState(null);
 
   const formatPrice = v => `R$ ${Number(v).toFixed(2).replace('.', ',')}`;
   const formatCep = v => v.replace(/\D/g,'').replace(/(\d{5})(\d{1,3})/,'$1-$2').slice(0,9);
@@ -27,11 +26,8 @@ const Cart = () => {
     if (mode === 'retirada') {
       setRetirada();
       setCepError('');
-    } else {
-      setShippingType('');
-      setShippingCost(null);
-      setShippingEta(null);
     }
+    // For 'frete' mode, user will calculate manually via handleCalcShipping
   };
 
   const handleCalcShipping = async () => {
@@ -55,29 +51,10 @@ const Cart = () => {
       navigate('/login');
       return;
     }
-    const order = placeOrder(user.id, user.name);
-    if (order) {
-      setCompletedOrder(order);
-    }
+    navigate('/pagamento');
   };
 
-  if (completedOrder) {
-    return (
-      <div className="cart-success-container fade-in">
-        <CheckCircle size={60} style={{ color: 'var(--color-coffee)', marginBottom: '1rem' }} />
-        <h2>Pedido Confirmado!</h2>
-        <p className="order-id-badge">Pedido #{completedOrder.id}</p>
-        <p>Valor total: {formatPrice(completedOrder.total)}</p>
-        <p style={{ color: 'var(--color-ink-muted)', fontSize: '0.85rem', marginTop: '0.5rem' }}>
-          Você pode acompanhar seus pedidos na seção Minha Conta.
-        </p>
-        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '1.5rem', flexWrap: 'wrap' }}>
-          <Link to="/" className="btn-coffee">Continuar Comprando</Link>
-          <Link to="/minha-conta" className="btn-outline-coffee">Ver Meus Pedidos</Link>
-        </div>
-      </div>
-    );
-  }
+  // Removing the completedOrder UI from here, it will be moved to the end of payment flow.
 
   if (cart.length === 0) {
     return (
