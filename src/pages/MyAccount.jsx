@@ -86,6 +86,11 @@ const MyAccount = () => {
                             <span className="order-item-title">{item.title}</span>
                             <span className="order-item-format">
                               {item.format === 'ebook' ? 'E-book' : item.format === 'physical' ? 'Impresso' : 'Kit'}
+                              {(item.format === 'physical' || item.format === 'kit') && (
+                                <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--color-ink-muted)', marginTop: '2px' }}>
+                                  Previsão: {order.shippingEta ? `${order.shippingEta} dias úteis` : '5 dias úteis'}
+                                </span>
+                              )}
                             </span>
                             <span className="order-item-qty">x{item.quantity}</span>
                             <span className="order-item-price">{formatPrice(item.price * item.quantity)}</span>
@@ -121,10 +126,6 @@ const MyAccount = () => {
               <div className="account-data-item">
                 <label>Perfil</label>
                 <p>{roleLabels[user?.role] || user?.role}</p>
-              </div>
-              <div className="account-data-item">
-                <label>ID da conta</label>
-                <p style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>{user?.id}</p>
               </div>
             </div>
             <p className="account-data-note">
