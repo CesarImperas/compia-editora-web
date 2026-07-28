@@ -35,13 +35,13 @@ const Login = () => {
       login(email, password);
       navigate(from, { replace: true });
     } catch (err) {
-      setError('Falha ao autenticar. Tente novamente.');
+      setError(err.message || 'Falha ao autenticar. Verifique suas credenciais.');
     }
   };
 
   const handleShortcutLogin = (shortcutEmail) => {
-    login(shortcutEmail, 'senha123');
-    navigate(from, { replace: true });
+    setEmail(shortcutEmail);
+    setPassword('senha123');
   };
 
   return (
@@ -83,24 +83,28 @@ const Login = () => {
           <button type="submit" className="btn-login-submit">
             Entrar no Sistema
           </button>
+          
+          <div style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.9rem' }}>
+            Não tem uma conta? <a href="/signup" style={{ fontWeight: '600' }}>Criar conta</a>
+          </div>
         </form>
 
         <div className="login-shortcuts-section">
           <h3 className="shortcuts-title">Perfis de Teste (Clique para entrar)</h3>
           <div className="shortcuts-grid">
-            <button 
-              onClick={() => handleShortcutLogin('caio@email.com')} 
+            <button
+              onClick={() => handleShortcutLogin('cliente@email.com')}
               className="shortcut-card-btn client-shortcut"
             >
               <User size={18} />
               <div className="shortcut-text">
                 <strong>Cliente Comprador</strong>
-                <span>caio@email.com</span>
+                <span>cliente@email.com</span>
               </div>
             </button>
 
-            <button 
-              onClick={() => handleShortcutLogin('vendedor@compia.com')} 
+            <button
+              onClick={() => handleShortcutLogin('vendedor@compia.com')}
               className="shortcut-card-btn seller-shortcut"
             >
               <ShieldCheck size={18} />

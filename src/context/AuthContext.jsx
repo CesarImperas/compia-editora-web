@@ -3,6 +3,12 @@ import React, { createContext, useContext, useState } from 'react';
 const AuthContext = createContext();
 
 const MOCK_PROFILES = {
+  cliente: {
+    id: 'cli_1',
+    name: 'Cliente Comprador',
+    email: 'cliente@email.com',
+    role: 'cliente'
+  },
   vendedor: {
     id: 'vend_1',
     name: 'Matheus Galdino',
@@ -40,14 +46,17 @@ export const AuthProvider = ({ children }) => {
       selectedProfile = MOCK_PROFILES.editor;
     } else if (lowerEmail === 'vendedor@compia.com') {
       selectedProfile = MOCK_PROFILES.vendedor;
+    } else if (lowerEmail === 'cliente@email.com') {
+      selectedProfile = MOCK_PROFILES.cliente;
     } else {
-      // Qualquer outro e-mail entra como cliente comprador
-      selectedProfile = {
-        id: 'cust_1',
-        name: email.split('@')[0].replace(/[^a-zA-Z]/g, ' '),
-        email: lowerEmail,
-        role: 'client'
-      };
+      // Procura usuários cadastrados via signup
+      const savedUsers = JSON.parse(localStorage.getItem('compia_users_db') || '[]');
+      const foundUser = savedUsers.find(u => u.email === lowerEmail);
+      if (foundUser) {
+        selectedProfile = foundUser;
+      } else {
+        throw new Error('Usuário não encontrado. Verifique o e-mail ou crie uma conta.');
+      }
     }
 
     setUser(selectedProfile);
@@ -55,12 +64,28 @@ export const AuthProvider = ({ children }) => {
     return selectedProfile;
   };
 
+  const signup = (name, email, password) => {
+    const lowerEmail = email.toLowerCase().trim();
+    const newUser = {
+      id: `usr_${Date.now()}`,
+      name,
+      email: lowerEmail,
+      role: 'cliente'  // Signup sempre cria conta de cliente
+    };
+    const savedUsers = JSON.parse(localStorage.getItem('compia_users_db') || '[]');
+    savedUsers.push(newUser);
+    localStorage.setItem('compia_users_db', JSON.stringify(savedUsers));
+    
+    setUser(newUser);
+    localStorage.setItem('compia_user', JSON.stringify(newUser));
+    return newUser;
+  };
+
   const logout = () => {
     setUser(null);
     localStorage.removeItem('compia_user');
   };
 
-  const isClient = user?.role === 'client';
   const isVendedor = user?.role === 'vendedor';
   const isEditor = user?.role === 'editor';
   const isAdmin = user?.role === 'admin';
@@ -69,7 +94,7 @@ export const AuthProvider = ({ children }) => {
   const hasAdminAccess = user ? (isAdmin || isEditor || isVendedor) : false;
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isClient, isVendedor, isEditor, isAdmin, hasAdminAccess }}>
+    <AuthContext.Provider value={{ user, login, signup, logout, isVendedor, isEditor, isAdmin, hasAdminAccess }}>
       {children}
     </AuthContext.Provider>
   );

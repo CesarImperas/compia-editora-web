@@ -10,8 +10,10 @@ import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import Login from './pages/Login';
+import Signup from './pages/Signup';
 import AdminPanel from './pages/AdminPanel';
 import MyAccount from './pages/MyAccount';
+import Payment from './pages/Payment';
 
 import './App.css';
 
@@ -40,16 +42,20 @@ function App() {
           <main className="main-content">
             <Routes>
               {/* Rotas Públicas */}
-              <Route path="/" element={<Home />} />
-              <Route path="/produto/:id" element={<ProductDetail />} />
-              <Route path="/carrinho" element={<Cart />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+
+              {/* Rotas Protegidas (visíveis apenas após logar) */}
+              <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+              <Route path="/produto/:id" element={<ProtectedRoute><ProductDetail /></ProtectedRoute>} />
+              <Route path="/carrinho" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+              <Route path="/pagamento" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
 
               {/* Rota Protegida: Minha Conta */}
               <Route
                 path="/minha-conta"
                 element={
-                  <ProtectedRoute allowedRoles={['client', 'admin', 'editor', 'vendedor']}>
+                  <ProtectedRoute allowedRoles={['admin', 'editor', 'vendedor']}>
                     <MyAccount />
                   </ProtectedRoute>
                 }
