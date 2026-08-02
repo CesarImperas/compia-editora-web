@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { logEvent } from '../libs/logger';
 import { CheckCircle, ShieldCheck, Download } from '../components/Icons';
 
 /* ── Card brand SVG badges ─────────────────────────────── */
@@ -143,8 +144,14 @@ const Payment = () => {
 
     setProcessing(true);
     setTimeout(() => {
-      const order = placeOrder(user.id, user.name);
+      const order = placeOrder(user.id, user.name, user.role);
       if (order) {
+        logEvent({
+          type: 'payment',
+          action: `Pagamento via ${paymentMethod === 'pix' ? 'PIX' : 'Cartão de Crédito'} aprovado para o pedido ${order.id} — R$ ${order.total.toFixed(2)}`,
+          user: user.name,
+          role: user.role,
+        });
         setCompletedOrder(order);
       }
       setProcessing(false);

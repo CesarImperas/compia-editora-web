@@ -19,7 +19,7 @@ const MyAccount = () => {
   const formatPrice = v => `R$ ${Number(v).toFixed(2).replace('.', ',')}`;
 
   const roleLabels = {
-    client: 'Cliente',
+    cliente: 'Cliente',
     admin: 'Administrador',
     editor: 'Editor',
     vendedor: 'Vendedor',

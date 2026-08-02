@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
+import { logEvent } from '../libs/logger';
 
 const AuthContext = createContext();
 
@@ -17,13 +18,13 @@ const MOCK_PROFILES = {
   },
   editor: {
     id: 'edit_1',
-    name: 'Edgar Editor',
+    name: 'Demetrio Editor',
     email: 'editor@compia.com',
     role: 'editor'
   },
   admin: {
     id: 'adm_1',
-    name: 'Adriana Admin',
+    name: 'Caio Admin',
     email: 'admin@compia.com',
     role: 'admin'
   }
@@ -55,12 +56,14 @@ export const AuthProvider = ({ children }) => {
       if (foundUser) {
         selectedProfile = foundUser;
       } else {
+        logEvent({ type: 'auth', action: `Tentativa de login falhou: ${lowerEmail}`, user: 'anônimo', role: '-' });
         throw new Error('Usuário não encontrado. Verifique o e-mail ou crie uma conta.');
       }
     }
 
     setUser(selectedProfile);
     localStorage.setItem('compia_user', JSON.stringify(selectedProfile));
+    logEvent({ type: 'auth', action: 'Login realizado', user: selectedProfile.name, role: selectedProfile.role });
     return selectedProfile;
   };
 
@@ -75,13 +78,15 @@ export const AuthProvider = ({ children }) => {
     const savedUsers = JSON.parse(localStorage.getItem('compia_users_db') || '[]');
     savedUsers.push(newUser);
     localStorage.setItem('compia_users_db', JSON.stringify(savedUsers));
-    
+
     setUser(newUser);
     localStorage.setItem('compia_user', JSON.stringify(newUser));
+    logEvent({ type: 'auth', action: `Novo cadastro de cliente: ${name}`, user: name, role: 'cliente' });
     return newUser;
   };
 
   const logout = () => {
+    logEvent({ type: 'auth', action: 'Logout realizado', user: user?.name, role: user?.role });
     setUser(null);
     localStorage.removeItem('compia_user');
   };

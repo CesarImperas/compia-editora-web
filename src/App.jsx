@@ -55,7 +55,7 @@ function App() {
               <Route
                 path="/minha-conta"
                 element={
-                  <ProtectedRoute allowedRoles={['admin', 'editor', 'vendedor']}>
+                  <ProtectedRoute allowedRoles={['admin', 'editor', 'vendedor', 'cliente']}>
                     <MyAccount />
                   </ProtectedRoute>
                 }

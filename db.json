@@ -209,7 +209,7 @@
   "logs": [
     {
       "id": "log_1",
-      "user": "adriana.admin@compia.com",
+      "user": "Caio.admin@compia.com",
       "role": "admin",
       "action": "Inicializou o banco de dados com 6 livros técnicos.",
       "timestamp": "2026-07-24T11:00:00.000Z"
