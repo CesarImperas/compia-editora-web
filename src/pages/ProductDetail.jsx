@@ -51,7 +51,10 @@ const ProductDetail = () => {
     if (!product) return;
     addToCart(product, selectedFormat);
     setAdded(true);
-    setTimeout(() => setAdded(false), 2500);
+    setTimeout(() => {
+      setAdded(false);
+      navigate('/carrinho');
+    }, 500);
   };
 
   if (loading) return (

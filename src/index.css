@@ -515,6 +515,8 @@ a:hover {
   align-items: center;
   padding: 60px 24px;
   width: 100%;
+  height: calc(100vh - 160px);
+  overflow: hidden;
 }
 .login-card {
   background: var(--color-white);
@@ -1217,18 +1219,22 @@ a:hover {
 .shipping-mode-row { display: flex; gap: 6px; }
 .shipping-mode-btn {
   flex: 1;
-  padding: 6px 4px;
-  font-size: 0.72rem;
+  height: 38px;
+  padding: 0 4px;
+  font-size: 0.82rem;
   border: 1.5px solid var(--color-border);
   border-radius: 6px;
   background: var(--color-white);
   cursor: pointer;
   transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .shipping-mode-btn.active { border-color: var(--color-coffee); background: var(--color-coffee-light); color: var(--color-coffee); font-weight: 700; }
-.cep-row { display: flex; gap: 8px; }
-.cep-input { flex: 1; padding: 8px 10px; border: 1.5px solid var(--color-border); border-radius: 6px; font-size: 0.85rem; }
-.cep-btn { padding: 8px 14px; font-size: 0.82rem; }
+.cep-row { display: flex; gap: 8px; align-items: stretch; height: 38px; }
+.cep-input { flex: 1; padding: 0 10px; border: 1.5px solid var(--color-border); border-radius: 6px; font-size: 0.85rem; }
+.cep-btn { padding: 0 14px; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; }
 .shipping-result { font-size: 0.8rem; color: #2d7a4f; font-weight: 600; }
 
 /* Shipping quotes (PAC / SEDEX) */
@@ -1427,6 +1433,7 @@ a:hover {
 .btn-coffee {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   background: var(--color-coffee);
   color: #fff !important;
@@ -1443,6 +1450,7 @@ a:hover {
 .btn-outline-coffee {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   background: transparent;
   color: var(--color-coffee) !important;
