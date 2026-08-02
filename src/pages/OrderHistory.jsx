@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { Clock, CheckCircle, Truck } from '../components/Icons';
+import API_URL from '../libs/api';
 
 const ORDERS_FALLBACK = [
   { id:'CP-12345001', userId:'client1', total:144.9, status:'entregue', createdAt:'2024-06-01', items:[{title:'Aprendizado de Máquina Prático',format:'ebook',quantity:1,price:49.9},{title:'Blockchain e Smart Contracts',format:'physical',quantity:1,price:85}] },
@@ -25,7 +26,7 @@ const OrderHistory = () => {
     const fetchOrders = async () => {
       setLoading(true);
       try {
-        const r = await axios.get('http://localhost:3001/orders');
+        const r = await axios.get(`${API_URL}/orders`);
         const filtered = (isAdmin || isVendedor) ? r.data : r.data.filter(o => o.userId === user?.id);
         setOrders(filtered);
       } catch {

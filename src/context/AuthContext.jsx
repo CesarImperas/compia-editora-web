@@ -1,5 +1,7 @@
-import React, { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { logEvent } from '../libs/logger';
+
+/* eslint-disable react-refresh/only-export-components */
 
 const AuthContext = createContext();
 
@@ -37,9 +39,9 @@ export const AuthProvider = ({ children }) => {
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
-  const login = (email, password) => {
+  const login = (email, _password) => {
     const lowerEmail = email.toLowerCase().trim();
-    let selectedProfile = null;
+    let selectedProfile;
 
     if (lowerEmail === 'admin@compia.com') {
       selectedProfile = MOCK_PROFILES.admin;
@@ -67,7 +69,7 @@ export const AuthProvider = ({ children }) => {
     return selectedProfile;
   };
 
-  const signup = (name, email, password) => {
+  const signup = (name, email, _password) => {
     const lowerEmail = email.toLowerCase().trim();
     const newUser = {
       id: `usr_${Date.now()}`,

@@ -1,6 +1,9 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import { calculateShippingOptions } from '../libs/shipping';
 import { logEvent } from '../libs/logger';
+import API_URL from '../libs/api';
+
+/* eslint-disable react-refresh/only-export-components */
 
 const CartContext = createContext();
 
@@ -101,6 +104,7 @@ export const CartProvider = ({ children }) => {
   const placeOrder = (userId, userName, userRole) => {
     if (cart.length === 0) return null;
     const order = {
+      // eslint-disable-next-line react-hooks/purity -- ID gerado no momento do pedido (evento, não render)
       id: 'CP-' + Date.now().toString().slice(-8),
       userId,
       userName,
@@ -125,7 +129,7 @@ export const CartProvider = ({ children }) => {
     });
 
     try {
-      fetch('http://localhost:3001/orders', {
+      fetch(`${API_URL}/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(order),

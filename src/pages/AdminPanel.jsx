@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { logEvent, getLogs, fetchServerLogs, mergeLogs, clearLogs, LOG_TYPES } from '../libs/logger';
 import { PlusCircle, Edit, Trash, ClipboardList, Search } from '../components/Icons';
+import API_URL from '../libs/api';
 
 const PRODUCTS_FALLBACK = [
   { id:'1', title:'Aprendizado de Máquina Prático', category:'Inteligência Artificial', prices:{physical:95,ebook:49.9,kit:119}, stock:{physical:12,kit:4}, rating:4.9 },
@@ -28,7 +29,12 @@ const AdminPanel = () => {
   const [logSearch, setLogSearch] = useState('');
   const [logType, setLogType] = useState('');
 
-  useEffect(() => { fetchProducts(); }, []);
+  useEffect(() => {
+    axios.get(`${API_URL}/products`)
+      .then(r => setProducts(r.data))
+      .catch(() => setProducts(PRODUCTS_FALLBACK))
+      .finally(() => setLoading(false));
+  }, []);
 
   const loadLogs = async () => {
     setLogsLoading(true);
@@ -51,13 +57,6 @@ const AdminPanel = () => {
     setTimeout(() => setFeedback(''), 3000);
   };
 
-  const fetchProducts = async () => {
-    setLoading(true);
-    try { const r = await axios.get('http://localhost:3001/products'); setProducts(r.data); }
-    catch { setProducts(PRODUCTS_FALLBACK); }
-    finally { setLoading(false); }
-  };
-
   const handleEdit = (p) => {
     setEditId(p.id);
     setForm({ ...p, prices: { ...p.prices }, stock: { ...p.stock } });
@@ -69,7 +68,7 @@ const AdminPanel = () => {
     if (!confirm('Remover produto do catálogo?')) return;
     const product = products.find(p => p.id === id);
     try {
-      await axios.delete(`http://localhost:3001/products/${id}`);
+      await axios.delete(`${API_URL}/products/${id}`);
       setProducts(prev => prev.filter(p => p.id !== id));
       setFeedback('Produto removido com sucesso.');
     } catch { setProducts(prev => prev.filter(p => p.id !== id)); setFeedback('Produto removido (offline).'); }
@@ -86,13 +85,13 @@ const AdminPanel = () => {
     };
     try {
       if (editId) {
-        await axios.put(`http://localhost:3001/products/${editId}`, payload);
+        await axios.put(`${API_URL}/products/${editId}`, payload);
         setProducts(prev => prev.map(p => p.id === editId ? { ...payload, id: editId } : p));
         setFeedback('Produto atualizado!');
         logEvent({ type: 'product', action: `Produto atualizado: ${payload.title}`, user: user?.name, role: user?.role });
       } else {
         const newId = String(Date.now());
-        await axios.post('http://localhost:3001/products', { ...payload, id: newId });
+        await axios.post(`${API_URL}/products`, { ...payload, id: newId });
         setProducts(prev => [...prev, { ...payload, id: newId }]);
         setFeedback('Produto adicionado!');
         logEvent({ type: 'product', action: `Produto adicionado ao catálogo: ${payload.title}`, user: user?.name, role: user?.role });

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { User, Clock, CheckCircle, Truck, ClipboardList, Edit } from '../components/Icons';
@@ -11,7 +11,7 @@ const STATUS_CONFIG = {
 
 const MyAccount = () => {
   const { user } = useAuth();
-  const { orders, getOrdersByUser } = useCart();
+  const { getOrdersByUser } = useCart();
   const [activeTab, setActiveTab] = useState('pedidos');
   const [expanded, setExpanded] = useState(null);
 

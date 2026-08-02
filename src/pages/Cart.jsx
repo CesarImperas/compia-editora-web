@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { Plus, Minus, Trash, Truck, CheckCircle } from '../components/Icons';
+import { Plus, Minus, Trash, Truck } from '../components/Icons';
 
 const Cart = () => {
   const { cart, removeFromCart, updateQuantity, clearCart,
           calculateShipping, selectShippingOption, setRetirada,
-          shippingCep, shippingCost, shippingEta, shippingType, shippingRegion, shippingQuotes,
-          getCartSubtotal, getCartTotal, placeOrder } = useCart();
+          shippingCost, shippingEta, shippingType, shippingRegion, shippingQuotes,
+          getCartSubtotal, getCartTotal } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [cepInput, setCepInput] = useState('');
