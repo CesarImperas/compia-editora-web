@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { calculateShippingOptions } from '../libs/shipping';
+import { logEvent } from '../libs/logger';
 
 const CartContext = createContext();
 
@@ -97,12 +98,13 @@ export const CartProvider = ({ children }) => {
     setShippingQuotes([]);
   };
 
-  const placeOrder = (userId, userName) => {
+  const placeOrder = (userId, userName, userRole) => {
     if (cart.length === 0) return null;
     const order = {
       id: 'CP-' + Date.now().toString().slice(-8),
       userId,
       userName,
+      userRole,
       items: cart.map(i => ({
         title: i.title, format: i.format, quantity: i.quantity, price: i.price, image: i.image
       })),
@@ -115,6 +117,12 @@ export const CartProvider = ({ children }) => {
       createdAt: new Date().toISOString(),
     };
     setOrders(prev => [order, ...prev]);
+    logEvent({
+      type: 'order',
+      action: `Pedido ${order.id} criado — ${order.items.length} item(ns), total de R$ ${Number(order.total).toFixed(2)}`,
+      user: userName,
+      role: order.userRole || 'cliente',
+    });
 
     try {
       fetch('http://localhost:3001/orders', {
