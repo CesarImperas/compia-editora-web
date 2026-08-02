@@ -1,5 +1,7 @@
+import API_URL from './api';
+
 const LOGS_KEY = 'compia_logs';
-const LOGS_API = 'http://localhost:3001/logs';
+const LOGS_API = `${API_URL}/logs`;
 
 export const LOG_TYPES = {
   auth:     { label: 'Autenticação', cls: 'log-type-auth' },

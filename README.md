@@ -41,6 +41,12 @@ npx json-server db.json --port 3001
 
 > O servidor expõe os recursos `products`, `orders` e `logs`. Se ele estiver fora do ar, o frontend funciona em modo **offline/fallback**, usando dados locais salvos no `localStorage`.
 
+O frontend lê a URL do backend da variável de ambiente `VITE_API_URL`. Em desenvolvimento, se ela não estiver definida, o fallback é `http://localhost:3001`. Para apontar para outro backend, crie um arquivo `.env` na raiz:
+
+```bash
+VITE_API_URL=http://localhost:3001
+```
+
 ### 3. Iniciar o frontend (dev)
 
 ```bash
@@ -53,6 +59,26 @@ Acesse o endereço exibido pelo Vite (por padrão `http://localhost:5173`).
 
 ```bash
 npm run build
+```
+
+---
+
+## Publicação
+
+### Backend (JSON Server) em um serviço gratuito
+
+O site publicado precisa de uma URL pública para o JSON Server — localhost não funciona no deploy. Hospede o `db.json` em um serviço como **Render** ou **Railway**:
+
+1. Suba este repositório no serviço escolhido com o comando `npx json-server db.json --port 3001` (ou `json-server db.json` em alguns planos) e defina a porta padrão do provedor.
+2. Anote a URL pública gerada, ex.: `https://compia-api.onrender.com`.
+3. No painel da **Vercel**, adicione a variável de ambiente `VITE_API_URL` com essa URL (Settings → Environment Variables → Production).
+
+> O arquivo `vercel.json` já inclui o rewrite de SPA, então rotas internas como `/login`, `/carrinho` e `/admin` funcionam em acesso direto e ao recarregar a página — sem isso, a Vercel retornaria 404.
+
+### Deploy do frontend (Vercel)
+
+```bash
+vercel
 ```
 
 ---

@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useCart } from '../context/CartContext';
 import { ShoppingCart, Download, Truck, CheckCircle, BookOpen } from '../components/Icons';
 import RatingStars from '../components/RatingStars';
+import API_URL from '../libs/api';
 
 const PRODUCTS_FALLBACK = [
   { id:'1', title:'Aprendizado de Máquina Prático', category:'Inteligência Artificial', description:'Um guia completo sobre algoritmos de Machine Learning, redes neurais e aplicações em Python.', synopsis:'Este livro foi estruturado para ser uma ponte entre teoria e prática. Aborda regressão, classificação, redes neurais e casos reais com uso do Scikit-Learn e PyTorch. Ideal para estudantes de computação e profissionais que desejam migrar para a área de dados.', prices:{physical:95,ebook:49.9,kit:119}, stock:{physical:12,kit:4}, image:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600', rating:4.9, author:'Dr. Paulo Ferreira', pages:380, publisher:'Compia Editora', year:2024 },
@@ -37,7 +38,7 @@ const ProductDetail = () => {
     const fetchProduct = async () => {
       setLoading(true);
       try {
-        const r = await axios.get(`http://localhost:3001/products/${id}`);
+        const r = await axios.get(`${API_URL}/products/${id}`);
         setProduct(r.data);
       } catch {
         setProduct(PRODUCTS_FALLBACK.find(p => p.id === id) || null);

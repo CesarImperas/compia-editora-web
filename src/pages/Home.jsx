@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import ProductCard from '../components/ProductCard';
 import { Search } from '../components/Icons';
+import API_URL from '../libs/api';
 
 const PRODUCTS_FALLBACK = [
   { id:'1', title:'Aprendizado de Máquina Prático', category:'Inteligência Artificial', description:'Um guia completo sobre algoritmos de Machine Learning, redes neurais e aplicações em Python.', synopsis:'Este livro foi estruturado para ser uma ponte entre teoria e prática. Aborda regressão, classificação, redes neurais e casos reais.', prices:{physical:95,ebook:49.9,kit:119}, stock:{physical:12,kit:4}, image:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600', rating:4.9 },
@@ -19,19 +20,12 @@ const Home = () => {
   const [selectedCategory, setSelectedCategory] = useState('Todas');
   const [sortBy, setSortBy] = useState('rating');
 
-  useEffect(() => { fetchProducts(); }, []);
-
-  const fetchProducts = async () => {
-    setLoading(true);
-    try {
-      const r = await axios.get('http://localhost:3001/products');
-      setProducts(r.data);
-    } catch {
-      setProducts(PRODUCTS_FALLBACK);
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    axios.get(`${API_URL}/products`)
+      .then(r => setProducts(r.data))
+      .catch(() => setProducts(PRODUCTS_FALLBACK))
+      .finally(() => setLoading(false));
+  }, []);
 
   const categories = ['Todas','Inteligência Artificial','Blockchain','Cibersegurança','Criptografia'];
 

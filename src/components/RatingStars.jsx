@@ -1,4 +1,3 @@
-import React from 'react';
 import { Star } from './Icons';
 
 const STAR_COLOR = 'var(--color-coffee)';
