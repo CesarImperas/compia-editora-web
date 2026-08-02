@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useCart } from '../context/CartContext';
-import { Star, ShoppingCart, Download, Truck, CheckCircle, BookOpen } from '../components/Icons';
+import { ShoppingCart, Download, Truck, CheckCircle, BookOpen } from '../components/Icons';
+import RatingStars from '../components/RatingStars';
 
 const PRODUCTS_FALLBACK = [
   { id:'1', title:'Aprendizado de Máquina Prático', category:'Inteligência Artificial', description:'Um guia completo sobre algoritmos de Machine Learning, redes neurais e aplicações em Python.', synopsis:'Este livro foi estruturado para ser uma ponte entre teoria e prática. Aborda regressão, classificação, redes neurais e casos reais com uso do Scikit-Learn e PyTorch. Ideal para estudantes de computação e profissionais que desejam migrar para a área de dados.', prices:{physical:95,ebook:49.9,kit:119}, stock:{physical:12,kit:4}, image:'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=600', rating:4.9, author:'Dr. Paulo Ferreira', pages:380, publisher:'Compia Editora', year:2024 },
@@ -67,10 +68,6 @@ const ProductDetail = () => {
     </div>
   );
 
-  const stars = Array.from({ length: 5 }, (_, i) => (
-    <Star key={i} size={16} fill={i < Math.round(product.rating) ? 'var(--color-coffee)' : 'none'} style={{ color: 'var(--color-coffee)' }} />
-  ));
-
   return (
     <div className="product-detail-container fade-in">
       <button onClick={() => navigate(-1)} className="back-btn">Voltar</button>
@@ -85,7 +82,7 @@ const ProductDetail = () => {
           <h1 className="product-detail-title">{product.title}</h1>
           {product.author && <p className="product-author">por <strong>{product.author}</strong></p>}
           <div className="product-stars-row">
-            {stars}
+            <RatingStars rating={product.rating} size={16} />
             <span className="product-rating-val">{product.rating?.toFixed(1)}</span>
           </div>
           <p className="product-description">{product.synopsis || product.description}</p>

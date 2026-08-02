@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Star } from '../components/Icons';
+import RatingStars from './RatingStars';
 
 const ProductCard = ({ product }) => {
   const navigate = useNavigate();
@@ -8,10 +8,6 @@ const ProductCard = ({ product }) => {
     e.stopPropagation();
     navigate(`/produto/${product.id}`);
   };
-
-  const stars = Array.from({ length: 5 }, (_, i) => (
-    <Star key={i} size={12} fill={i < Math.round(product.rating) ? 'var(--color-coffee)' : 'none'} style={{ color: 'var(--color-coffee)' }} />
-  ));
 
   return (
     <div className="product-card" onClick={() => navigate(`/produto/${product.id}`)}>
@@ -22,7 +18,7 @@ const ProductCard = ({ product }) => {
         <p className="product-category-tag">{product.category}</p>
         <h3 className="product-card-title">{product.title}</h3>
         <div className="product-stars-row">
-          {stars}
+          <RatingStars rating={product.rating} />
           <span className="product-rating-val">{product.rating?.toFixed(1)}</span>
         </div>
         <p className="product-card-description">{product.description}</p>
